@@ -9,6 +9,17 @@ class CreateForeignKeys extends Migration {
 
 	public function up()
 	{
+        Schema::table('users', function(Blueprint $table) {
+            $table->foreign('title_id')->references('id')->on('titles')
+                ->onDelete('cascade')
+                ->onUpdate('restrict');
+            $table->foreign('state_id')->references('id')->on('states')
+                ->onDelete('cascade')
+                ->onUpdate('restrict');
+            $table->foreign('city_id')->references('id')->on('cities')
+                ->onDelete('cascade')
+                ->onUpdate('restrict');
+        });
 		Schema::table('classes', function(Blueprint $table) {
 			$table->foreign('user_id')->references('id')->on('users')
 						->onDelete('restrict')
@@ -93,6 +104,11 @@ class CreateForeignKeys extends Migration {
 
 	public function down()
 	{
+        Schema::table('users', function(Blueprint $table) {
+            $table->dropForeign('users_title_id_foreign');
+            $table->dropForeign('users_state_id_foreign');
+            $table->dropForeign('users_city_id_foreign');
+        });
 		Schema::table('classes', function(Blueprint $table) {
 			$table->dropForeign('classes_user_id_foreign');
 		});

@@ -22,3 +22,12 @@ Route::group(['prefix' => 'home', 'as' => 'home'], function () {
     Route::get('', 'HomeController@index');
 
 });
+
+//---------------------------------------- Users Route -------------------------------------------//
+Route::group(['prefix' => 'users', 'as' => 'users.'], function () {
+    Route::resource('', 'UserController');
+    Route::get('/{id}/edit', 'UserController@edit')->name('edit');
+    Route::post('/update/{id}', 'UserController@update')->name('update');
+    Route::post('/file/upload', 'UserController@file_upload')->name('file.upload');
+    Route::get('/show/all', 'UserController@show_all')->name('show.all');
+});

@@ -172,6 +172,7 @@ return [
         Yajra\DataTables\DataTablesServiceProvider::class,
         Barryvdh\Debugbar\ServiceProvider::class,
         browner12\helpers\HelperServiceProvider::class,
+        Cedextech\TraitGenerator\ServiceProvider::class,
         /*
          * Application Service Providers...
          */
